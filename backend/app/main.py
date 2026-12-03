@@ -7,13 +7,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api import gallery, health, identify
+from app.api import capture, gallery, health, identify
+from app.captures import CaptureStore
 from app.config import Settings, get_settings
 from app.errors import register_error_handlers
 from app.gallery.store import GalleryMeta, GalleryStore
 from app.jobs import JobStore
 from app.ml.pipeline import GaitPipeline
-from app.ml.silhouettes import PREPROCESS_VERSIONS
+from app.ml.silhouettes import PREPROCESS_VERSIONS, WalkerFinder
 from app.queries import QueryCache
 from app.state import AppState
 
@@ -30,6 +31,7 @@ def load_pipeline(state: AppState) -> None:
         device = resolve_device(s.device)
         embedder = GaitEmbedder(s.checkpoint_path, device)
         segmenter = YoloSegmenter(s.yolo_weights, str(device), s.target_fps)
+        state.finder = WalkerFinder(s.yolo_weights, str(device))
         state.pipeline = GaitPipeline(segmenter, embedder, s)
         state.device = str(device)
         log.info("models loaded on %s (%s, preprocess=%s)", device, embedder.checkpoint_name, s.preprocess_mode)
@@ -38,8 +40,10 @@ def load_pipeline(state: AppState) -> None:
         log.exception("model loading failed")
 
 
-def create_app(settings: Settings | None = None, pipeline: GaitPipeline | None = None) -> FastAPI:
-    """pipeline: pass one in (tests) to skip loading the real models."""
+def create_app(
+    settings: Settings | None = None, pipeline: GaitPipeline | None = None, finder: WalkerFinder | None = None
+) -> FastAPI:
+    """pipeline, finder: pass them in (tests) to skip loading the real models."""
     if not logging.getLogger().handlers:
         logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     settings = settings or get_settings()
@@ -57,7 +61,9 @@ def create_app(settings: Settings | None = None, pipeline: GaitPipeline | None =
         store=store,
         queries=QueryCache(settings.query_ttl_minutes * 60),
         jobs=JobStore(settings.query_ttl_minutes * 60),
+        captures=CaptureStore(settings.query_ttl_minutes * 60),
         pipeline=pipeline,
+        finder=finder,
         device="injected" if pipeline else "unknown",
     )
     if not store.compatible:
@@ -79,7 +85,7 @@ def create_app(settings: Settings | None = None, pipeline: GaitPipeline | None =
     app.state.swalker = state
     register_error_handlers(app)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"])
-    for module in (health, gallery, identify):
+    for module in (health, gallery, identify, capture):
         app.include_router(module.router, prefix="/api")
     app.mount("/api/media", StaticFiles(directory=store.sil_dir), name="media")
     return app

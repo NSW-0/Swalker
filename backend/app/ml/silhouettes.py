@@ -14,6 +14,7 @@ test subjects, pooled protocol, NM / BG / CL, measured with scripts/casia_eval.p
 - "crop" (69.45 / 41.17 / 12.09): the original silhouette_extractor.py tight crop, hard 0/1.
 """
 
+import threading
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -59,6 +60,30 @@ class FrameRateSampler:
         return True
 
 
+MAX_REAL_FPS = 240.0  # phones' slow motion; anything above is not a frame rate
+
+
+def clip_timing(video_path: Path) -> tuple[int, float]:
+    """(frames, frames per second) of a video, 0 where the file doesn't say.
+
+    Browser recordings (WebM from MediaRecorder) often report 1000 fps, which is their clock and not
+    their frame rate: resampling by it would keep 1 frame in 40. Their real rate is measured from the
+    frames' timestamps instead. Every other file is taken at its word.
+    """
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        count, fps = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), cap.get(cv2.CAP_PROP_FPS)
+        if fps <= MAX_REAL_FPS:
+            return max(0, count), fps
+        times = []
+        while cap.grab():  # no decoding needed for the timestamps
+            times.append(cap.get(cv2.CAP_PROP_POS_MSEC))
+    finally:
+        cap.release()
+    span = times[-1] - times[0] if times else 0.0
+    return len(times), (len(times) - 1) * 1000.0 / span if span > 0 else 0.0
+
+
 class YoloSegmenter:
     """YOLOv8-seg, loaded once. Yields one binary person mask (or None) per kept frame."""
 
@@ -71,12 +96,7 @@ class YoloSegmenter:
 
     def estimate_frames(self, video_path: Path) -> int | None:
         """Frames masks() will yield, from the container's frame count (for progress only)."""
-        cap = cv2.VideoCapture(str(video_path))
-        try:
-            count = cap.get(cv2.CAP_PROP_FRAME_COUNT)
-            fps = cap.get(cv2.CAP_PROP_FPS)
-        finally:
-            cap.release()
+        count, fps = clip_timing(video_path)
         if count <= 0:
             return None
         return max(1, round(count / FrameRateSampler(fps, self.target_fps).step))
@@ -86,7 +106,7 @@ class YoloSegmenter:
         if not cap.isOpened():
             raise ApiError("unreadable_video", "The video could not be opened.", 422)
         tracker = WalkerTracker()
-        sampler = FrameRateSampler(cap.get(cv2.CAP_PROP_FPS), self.target_fps)
+        sampler = FrameRateSampler(clip_timing(video_path)[1], self.target_fps)
         try:
             index = -1
             while True:
@@ -153,24 +173,53 @@ class WalkerTracker:
         return None
 
 
-def walker_mask(result, frame_hw: tuple[int, int], tracker: WalkerTracker) -> np.ndarray | None:
-    """The tracked walker's mask, at frame size, as uint8 0/255."""
+def pick_walker(result, tracker: WalkerTracker) -> int | None:
+    """Which of YOLO's detections is the tracked walker."""
     if result.masks is None or result.boxes is None or len(result.boxes) == 0:
-        tracker.pick(np.zeros((0, 4)), np.zeros(0))
-        return None
+        return tracker.pick(np.zeros((0, 4)), np.zeros(0))
     cls = result.boxes.cls.cpu().numpy().astype(int)
     people = np.flatnonzero(cls == PERSON_CLASS)
     boxes = result.boxes.xyxy.cpu().numpy()[people]
     confs = result.boxes.conf.cpu().numpy()[people]
     chosen = tracker.pick(boxes, confs)
-    if chosen is None:
+    return None if chosen is None else int(people[chosen])
+
+
+def walker_mask(result, frame_hw: tuple[int, int], tracker: WalkerTracker) -> np.ndarray | None:
+    """The tracked walker's mask, at frame size, as uint8 0/255."""
+    best = pick_walker(result, tracker)
+    if best is None:
         return None
-    best = people[chosen]
     mask = result.masks.data[best].cpu().numpy().astype(np.float32)
     h, w = frame_hw
     if mask.shape != (h, w):
         mask = cv2.resize(mask, (w, h), interpolation=cv2.INTER_LINEAR)
     return ((mask > 0.5) * 255).astype(np.uint8)
+
+
+class WalkerFinder:
+    """Where the walker is in a single picture, for the phone's green rectangle while filming.
+
+    The same weights and tracking as the analysis, so the rectangle is on the person it will follow.
+    It has a YOLO of its own: a loaded model can't be shared between threads, and waiting for the
+    analysis of another clip would freeze the rectangle.
+    """
+
+    def __init__(self, weights: Path, device: str):
+        from ultralytics import YOLO
+
+        self.model = YOLO(str(weights))
+        self.device = device
+        self._lock = threading.Lock()
+
+    def find(self, frame: np.ndarray, tracker: WalkerTracker) -> list[float] | None:
+        """[x1, y1, x2, y2] as fractions of the picture's width and height."""
+        with self._lock:
+            result = self.model(frame, classes=[PERSON_CLASS], device=self.device, verbose=False)[0]
+            best = pick_walker(result, tracker)
+        if best is None:
+            return None
+        return [round(float(v), 4) for v in result.boxes.xyxyn[best].cpu().numpy()]
 
 
 def _bbox(mask: np.ndarray) -> tuple[int, int, int, int] | None:

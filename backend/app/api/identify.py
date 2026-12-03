@@ -11,6 +11,7 @@ from app.api.uploads import save_upload
 from app.errors import ApiError
 from app.gallery.matching import is_match, rank
 from app.gallery.store import row_owners
+from app.jobs import Job
 from app.ml.pipeline import WalkAnalysis
 from app.queries import CachedQuery
 from app.state import AppState, get_state
@@ -25,11 +26,15 @@ def start_identify(video: UploadFile = File(...), state: AppState = Depends(get_
     state.require_pipeline()
     state.store.require_compatible()
     path = save_upload(video, state.settings.max_upload_mb)
-    clip_name = Path(video.filename or "clip").name
+    job = start_job(state, path, Path(video.filename or "clip").name)
+    return {"jobId": job.id, "status": job.status}
 
+
+def start_job(state: AppState, path: Path, clip_name: str) -> Job:
+    """Queues a saved clip; the job deletes the file. Used for uploads and for clips filmed with the phone."""
     job = state.jobs.create()
     state.executor.submit(run_identify, state, job.id, path, clip_name)
-    return {"jobId": job.id, "status": job.status}
+    return job
 
 
 @router.get("/identify/{job_id}/status")
