@@ -208,7 +208,7 @@ with a bag and one in a coat:
 
 - **Same answer every time:** the same clip gives the identical 4096-number vector twice (CUDA,
   about 1.3 s once warm).
-- **Tests:** 99 backend tests and ruff lint; frontend lint and build. All run on every pull request.
+- **Tests:** 104 backend tests and ruff lint; frontend lint and build. All run on every pull request.
 - **Filming with a phone (2026-12-03):** headless Edge as both the PC and the phone, with a fake camera
   playing one held-out side-view clip (`075-bg-02-090`, 640×480, 25 fps) and the real models. One clip, so this
   shows that the path works, not how accurate it is. The team also tried it on one real phone: it worked,

@@ -41,12 +41,13 @@ folder, which starts both.
 app/
   main.py          app factory; loads YOLO and GLTNet once at startup
   config.py        settings (SWALKER_* in .env)
-  api/             routes: health, gallery (the Archive), identify (as a job), capture (phone), uploads
+  api/             routes: health, gallery (the Archive), identify (as a job), capture (phone), shutdown, uploads
   ml/              combined_glfe_mstfe.py (frozen copy), silhouettes.py (YOLO, tracking, framing),
                    embed.py (GLTNet), pipeline.py (video to signature)
   gallery/         store.py (the Archive on disk), matching.py (distances, closest clip per person)
   jobs.py          identify jobs and their progress
   captures.py      filming sessions: one QR code, one phone, one clip
+  shutdown.py      closes the servers and start.bat's windows
   queries.py       recent walks kept for 30 minutes, so one can be saved without uploading again
 scripts/           evaluation, import and measurement scripts (below)
 tests/             pytest; fake models, so no weights needed
@@ -62,6 +63,7 @@ tests/             pytest; fake models, so no weights needed
 | POST | `/api/capture` | open a filming session; returns the phone's address for the QR code |
 | GET / DELETE | `/api/capture/{id}` | how far the phone is, and the `jobId` once the clip is in; end the session |
 | POST | `/api/capture/{id}/status`, `/frame`, `/video` | from the phone: connected or recording; a preview picture, answered with the walker's box; the clip, which starts an identify job |
+| POST | `/api/shutdown` | close the website and its terminal windows; needs the header `X-Swalker: shutdown` |
 | GET | `/api/gallery`, `/api/gallery/{id}` | the Archive, one case file with its clips |
 | POST | `/api/gallery`, `/api/gallery/from-video` | new person from a walk just identified (`queryId`), or from a video |
 | POST | `/api/gallery/{id}/clips`, `/api/gallery/{id}/clips/from-video` | another clip of someone |
@@ -76,7 +78,7 @@ ruff format --check .
 pytest
 ```
 
-99 tests. They use fake models, so they run without weights. `tests/test_real_checkpoint.py` also
+104 tests. They use fake models, so they run without weights. `tests/test_real_checkpoint.py` also
 runs when `models/stage2_iter70000.pth` is present. CI runs all three on pull requests to `main`.
 
 ## What the Archive stores

@@ -5,6 +5,10 @@ Measurements are given with what they were measured on. Add an entry with every 
 
 ## 2026-12-03
 
+- **Shut Down button on the About page** (#29): closes the website and the three terminal windows `start.bat`
+  opened, after asking. It waits for an Archive save or a running analysis, and deletes uploads whose
+  processing was cut off. Only works on the computer itself, not through the phone's page or from another
+  website. Tested with the real `start.bat`: all three windows closed, an unrelated terminal stayed open.
 - **Film a walker with the phone** (#28): "Film with Phone" on the Crime Scene shows a QR code; the phone opens its
   camera with a green rectangle around the person Swalker will follow, then Retry or Send, and the PC
   goes on to the Verdict. Works over the local Wi-Fi through a separate HTTPS server (`npm run phone`, port

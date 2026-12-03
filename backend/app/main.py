@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api import capture, gallery, health, identify
+from app.api import capture, gallery, health, identify, shutdown
 from app.captures import CaptureStore
 from app.config import Settings, get_settings
 from app.errors import register_error_handlers
@@ -85,7 +85,7 @@ def create_app(
     app.state.swalker = state
     register_error_handlers(app)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"])
-    for module in (health, gallery, identify, capture):
+    for module in (health, gallery, identify, capture, shutdown):
         app.include_router(module.router, prefix="/api")
     app.mount("/api/media", StaticFiles(directory=store.sil_dir), name="media")
     return app

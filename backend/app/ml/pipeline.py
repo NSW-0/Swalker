@@ -60,6 +60,10 @@ class GaitPipeline:
     def checkpoint_name(self) -> str:
         return self.embedder.checkpoint_name
 
+    def hold(self, timeout: float) -> None:
+        """Waits for the clip being analysed and lets no other start. Only for shutting down."""
+        self._lock.acquire(timeout=timeout)
+
     def analyse(self, video_path: Path, report: Progress = _ignore) -> WalkAnalysis:
         max_read = self.settings.max_read_frames
         estimate = getattr(self.segmenter, "estimate_frames", lambda _: None)(video_path)

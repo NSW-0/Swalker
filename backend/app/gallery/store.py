@@ -277,6 +277,10 @@ class GalleryStore:
             self.people, self.features = people, features
             return person
 
+    def hold(self) -> None:
+        """Waits for a write in progress and lets no other start. Only for shutting down."""
+        self._lock.acquire()
+
     def save(self) -> None:
         with self._lock:
             self._persist(self.people, self.features)

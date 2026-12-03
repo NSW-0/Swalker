@@ -48,7 +48,7 @@ while working on that page, http://localhost:5173/film/<id> shows it on the PC w
 | `/crime-scene/verdict` | `routes/Verdict.tsx` | Runs the identification, shows the loading screen, then the result: match or unknown, distance scale, silhouettes, the closest 3 walks. An unknown walker can be saved to the Archive |
 | `/film/<id>` | `routes/Film.tsx` | On the phone, opened by QR code: camera with a rectangle around the walker, then Retry or Send |
 | `/archive` | `routes/Archive.tsx` | Everyone in the Archive. A case file shows each clip; add a person or a clip, remove a clip, rename, delete. `?person=<name>` opens that case file |
-| `/about` | `routes/About.tsx` | How it works, gait recognition, the model and its accuracy |
+| `/about` | `routes/About.tsx` | How it works, gait recognition, the model and its accuracy. Shut Down closes the website and its terminal windows |
 
 ## Structure
 
@@ -61,7 +61,7 @@ src/
   api/useUploadLimits.ts     upload limits from /api/health
   data/clueStore.ts          the clip picked or filmed on the Crime Scene, passed to the Verdict page
   components/capture/        the QR code dialog
-  components/layout/         Navbar (Footer.tsx is not used at the moment)
+  components/layout/         Navbar, ShutdownButton (Footer.tsx is not used at the moment)
   components/verdict/        loading screen, distance scale, silhouette player and thumbnails
   i18n/                      i18next, set up but barely used
   assets/                    backgrounds, ducks, sprite, swalker.ico
