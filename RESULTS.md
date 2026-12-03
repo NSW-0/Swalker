@@ -211,7 +211,8 @@ with a bag and one in a coat:
 - **Tests:** 99 backend tests and ruff lint; frontend lint and build. All run on every pull request.
 - **Filming with a phone (2026-12-03):** headless Edge as both the PC and the phone, with a fake camera
   playing one held-out side-view clip (`075-bg-02-090`, 640×480, 25 fps) and the real models. One clip, so this
-  shows that the path works, not how accurate it is. No real phone yet.
+  shows that the path works, not how accurate it is. The team also tried it on one real phone: it worked,
+  nothing was measured.
 
   | Clip | Closest | Distance | Silhouettes |
   |---|---|---|---|

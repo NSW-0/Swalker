@@ -254,6 +254,6 @@ two phone walks of one person are.
   the Archive.
 - **YOLO on real video:** the framing measurements use CASIA-B's clean masks. Phone video adds
   YOLO's mask errors, measured only through the phone clips above.
-- **Filming with a phone:** tested with a fake camera in a browser, not on a real phone.
+- **Filming with a phone:** measured with a fake camera in a browser; tried on one real phone.
 - **Phone layout:** checked in a headless browser at phone sizes, not on a real phone.
 - **One backend at a time:** the Archive is a folder of files used by one server process.

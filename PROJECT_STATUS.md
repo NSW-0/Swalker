@@ -118,13 +118,12 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
   for 2 of 3 bag and coat clips, but at distances (10.97-12.66) that overlap with different people
   (from 9.80). Normal against normal on phone video is not measured yet.
 
-- **Filming with a phone, without a real phone** (2026-12-03): headless Edge with a fake camera playing a
+- **Filming with a phone** (2026-12-03): tried by the team on one phone, and it worked. Measured only in headless Edge with a fake camera playing a
   held-out CASIA-B clip (`075-bg-02-090`), real models. See `RESULTS.md` section 7.
 
 ## Left to do (in order)
 
-0. **Try filming on real phones** (Android and iPhone): the certificate warning, the camera, the clip's
-   format and frame rate, and how closely the rectangle follows over Wi-Fi.
+0. **Try filming on more phones**, both Android and iPhone: the team has tried one so far.
 1. **Record real walking clips** of the team and others: side view, whole body in frame, 3–5 s,
    2–3 clips per person (HANDOFF §7.5). Film with Phone can be used for this. The Archive now holds the 124 CASIA-B people, built with
    `scripts/casia_videos.py`; the team's clips are not in it.
