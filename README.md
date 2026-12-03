@@ -4,7 +4,7 @@ The website for **GLTNet**, a gait recognition model that identifies a person fr
 walk, without their face. Birzeit University ECE graduation project by Nabeel Sawafta, Ahmad Karmi
 and Kareem Hamza, supervised by Dr. Rawan Soboh.
 
-Upload a walking clip on **The Crime Scene**. The site finds the walker, turns the walk into a
+Upload a walking clip on **The Crime Scene**, or film one with a phone. The site finds the walker, turns the walk into a
 4096-number gait signature and compares it with everyone in **The Archive**. **The Verdict** then
 names the closest person, or says the walker is unknown and offers to add them.
 
@@ -17,9 +17,9 @@ gait-website/
 
 ## Running the demo
 
-Double-click `start.bat`, or run it from cmd in this folder. It checks the setup, starts the backend
-and the frontend in their own windows, waits for the models to load and opens
-http://localhost:5173. Close the two windows to stop.
+Double-click `start.bat`, or run it from cmd in this folder. It checks the setup, starts the backend,
+the frontend and the phone's camera page in their own windows, waits for the models to load and opens
+http://localhost:5173. Close the three windows to stop.
 
 First-time setup:
 1. **Backend:** a Python environment and the model checkpoint, see [`backend/README.md`](backend/README.md).
@@ -27,6 +27,22 @@ First-time setup:
 
 The Archive is not in the repo. It currently holds the 124 people of the CASIA-B dataset, built with
 `backend/scripts/casia_videos.py` (see [`DATASET.md`](DATASET.md)).
+
+## Filming with a phone
+
+On the Crime Scene press **Film with Phone** and scan the QR code. The phone opens its camera with a
+green rectangle around the walker. After filming, choose **Retry** or **Send**; the computer then goes on
+to the Verdict.
+
+- **Same Wi-Fi:** the phone talks straight to this computer; nothing goes over the internet.
+- **Warning on the phone:** phones only allow the camera on HTTPS pages, and this one's certificate is
+  self-made. Choose Advanced (Android) or Show Details (iPhone) and continue.
+- **Nothing loads on the phone:** allow Node.js through Windows Firewall. Windows asks the first time; on a
+  Wi-Fi marked *Public* it has to be allowed for public networks too, or the Wi-Fi set to *Private*.
+- **Wi-Fi that keeps devices apart** (common at universities): connect this computer to the phone's
+  hotspot and show a new QR code.
+- **Wrong address in the QR code** (VPN, or the phone is on this computer's own hotspot): set
+  `SWALKER_PHONE_URL` in `backend/.env`.
 
 ## Results
 

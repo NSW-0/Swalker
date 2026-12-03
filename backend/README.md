@@ -41,11 +41,12 @@ folder, which starts both.
 app/
   main.py          app factory; loads YOLO and GLTNet once at startup
   config.py        settings (SWALKER_* in .env)
-  api/             routes: health, gallery (the Archive), identify (as a job), uploads
+  api/             routes: health, gallery (the Archive), identify (as a job), capture (phone), uploads
   ml/              combined_glfe_mstfe.py (frozen copy), silhouettes.py (YOLO, tracking, framing),
                    embed.py (GLTNet), pipeline.py (video to signature)
   gallery/         store.py (the Archive on disk), matching.py (distances, closest clip per person)
   jobs.py          identify jobs and their progress
+  captures.py      filming sessions: one QR code, one phone, one clip
   queries.py       recent walks kept for 30 minutes, so one can be saved without uploading again
 scripts/           evaluation, import and measurement scripts (below)
 tests/             pytest; fake models, so no weights needed
@@ -58,6 +59,9 @@ tests/             pytest; fake models, so no weights needed
 | GET | `/api/health` | models loaded, device, Archive size, match line, upload limits |
 | POST | `/api/identify` | upload a clip; returns a `jobId` straight away |
 | GET | `/api/identify/{jobId}/status` | stage, progress, and the result when done |
+| POST | `/api/capture` | open a filming session; returns the phone's address for the QR code |
+| GET / DELETE | `/api/capture/{id}` | how far the phone is, and the `jobId` once the clip is in; end the session |
+| POST | `/api/capture/{id}/status`, `/frame`, `/video` | from the phone: connected or recording; a preview picture, answered with the walker's box; the clip, which starts an identify job |
 | GET | `/api/gallery`, `/api/gallery/{id}` | the Archive, one case file with its clips |
 | POST | `/api/gallery`, `/api/gallery/from-video` | new person from a walk just identified (`queryId`), or from a video |
 | POST | `/api/gallery/{id}/clips`, `/api/gallery/{id}/clips/from-video` | another clip of someone |
@@ -72,7 +76,7 @@ ruff format --check .
 pytest
 ```
 
-88 tests. They use fake models, so they run without weights. `tests/test_real_checkpoint.py` also
+99 tests. They use fake models, so they run without weights. `tests/test_real_checkpoint.py` also
 runs when `models/stage2_iter70000.pth` is present. CI runs all three on pull requests to `main`.
 
 ## What the Archive stores
@@ -87,7 +91,8 @@ bag, in a coat…):
 Right now it holds the 124 CASIA-B people with 88 clips each, built by `scripts/casia_videos.py`
 (`../DATASET.md`).
 
-Uploaded videos are written to a temp file, processed, and deleted. They are never kept.
+Uploaded and filmed videos are written to a temp file, processed, and deleted. They are never kept, and
+neither are the phone's preview pictures.
 
 If you change `SWALKER_PREPROCESS_MODE`, `SWALKER_TARGET_FPS` or the checkpoint, the stored vectors no longer compare
 with new ones. The server then reports `galleryCompatible: false` and refuses to match. Move
@@ -104,6 +109,7 @@ Every setting is optional; see `.env.example` and `app/config.py`. The important
 | `SWALKER_PREPROCESS_MODE` | `casia_clip` | `casia_clip` = CASIA-B framing with one scale and position per clip; `casia` = the same per frame; `crop` = the old tight crop. Rank-1 for each in `app/ml/silhouettes.py` |
 | `SWALKER_TARGET_FPS` | `25` | clips are resampled to CASIA-B's frame rate first, so 60 fps phone video isn't slow motion to the model |
 | `SWALKER_MAX_FRAMES` | `120` | consecutive frames fed to the model (no subsampling, §6.2) |
+| `SWALKER_PHONE_URL` | empty | the phone page's address, `https://<this computer>:5174`, when the QR code shows a wrong one |
 | `SWALKER_MATCH_THRESHOLD` | `8.0` | measured on raw CASIA-B videos, not yet checked on phone video, see below |
 
 ## Scripts

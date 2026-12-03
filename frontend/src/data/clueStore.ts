@@ -1,4 +1,4 @@
-// The clip picked on the Crime Scene, handed to the Verdict page. Memory only: after a reload
+// The clip picked on the Crime Scene, or filmed with the phone, handed to the Verdict page. Memory only: after a reload
 // there is no clue and the Verdict page sends the visitor back to pick one.
 //
 // Investigating starts one identify job per clue and polls its status. The run is kept per clue,
@@ -10,17 +10,25 @@ import type { JobStatus, VerdictResult } from '../api/client'
 
 const POLL_MS = 400
 
+// Filmed with the phone: the server has the clip already and its job is running.
+export interface PhoneClip {
+  name: string
+  jobId: string
+}
+
+type Clue = File | PhoneClip
+
 interface Run {
   result: Promise<VerdictResult>
   status: JobStatus | null
   listeners: Set<(s: JobStatus) => void>
 }
 
-let clue: File | null = null
+let clue: Clue | null = null
 let run: Run | null = null
 
-export function setClue(file: File) {
-  clue = file
+export function setClue(next: Clue) {
+  clue = next
   run = null
 }
 
@@ -30,10 +38,10 @@ export function getClue() {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-function start(file: File): Run {
+function start(from: Clue): Run {
   const r: Run = { result: Promise.resolve(null as never), status: null, listeners: new Set() }
   r.result = (async () => {
-    const { jobId } = await api.startIdentify(file)
+    const { jobId } = from instanceof File ? await api.startIdentify(from) : from
     for (;;) {
       const status = await api.identifyStatus(jobId)
       r.status = status

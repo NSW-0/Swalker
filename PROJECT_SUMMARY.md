@@ -54,7 +54,7 @@ The rules that shaped every step:
 2. **The website must feed the model what it was trained on.** Most of the work in the pipeline
    went into making a phone clip look like CASIA-B to the model.
 3. **Small, reviewed changes.** Every change went through a branch and a pull request (25 so far),
-   with automatic checks (CI): lint and build for the frontend, lint and 88 tests for the backend.
+   with automatic checks (CI): lint and build for the frontend, lint and 99 tests for the backend.
    Each change has a dated line in `CHANGELOG.md`.
 4. **Keep test data apart.** People the model trained on (001-074) are never used for accuracy
    claims, and test clips are held out of the Archive they are tested against.
@@ -69,6 +69,7 @@ The rules that shaped every step:
 | 2026-10-29 | Framing of silhouettes chosen by measurement (#12, #16, #17); one-click launcher `start.bat` (#13-#15); match line 8.2, then 8.5 |
 | 2026-10-30 | First phone recordings of 10 people measured; several clips per person (#20); smaller fixes (#18, #19, #21); changelog (#22) |
 | 2026-11-05 | Raw CASIA-B videos imported into the Archive and measured (#23); match line set to 8 and `DATASET.md` (#24); phone layout (#25) |
+| 2026-12-03 | Film a walker with the phone through a QR code (#28) |
 
 ## 4. The pipeline, step by step, and why
 
@@ -134,7 +135,11 @@ FastAPI and PyTorch in `backend/`.
 
 React 19, TypeScript, Vite and MUI in `frontend/`.
 
-- **The Crime Scene:** pick a video, which is checked for type and size before upload.
+- **The Crime Scene:** pick a video, which is checked for type and size before upload, or film one:
+  - "Film with Phone" shows a QR code that opens a camera page on the phone, over the local Wi-Fi.
+  - A green rectangle shows the person Swalker will follow. The laptop finds them in small preview pictures,
+    with the same YOLO weights and tracking as the analysis. The rectangle is not in the video.
+  - After filming, Retry or Send. A sent clip goes through the same pipeline as an uploaded one.
 - **The Verdict:**
   - a loading screen that follows the real job
   - the decision on a distance scale with the match line
@@ -249,5 +254,6 @@ two phone walks of one person are.
   the Archive.
 - **YOLO on real video:** the framing measurements use CASIA-B's clean masks. Phone video adds
   YOLO's mask errors, measured only through the phone clips above.
+- **Filming with a phone:** measured with a fake camera in a browser; tried on one real phone.
 - **Phone layout:** checked in a headless browser at phone sizes, not on a real phone.
 - **One backend at a time:** the Archive is a folder of files used by one server process.

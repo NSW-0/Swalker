@@ -40,6 +40,22 @@ export interface JobStatus {
   error?: { error: string; message: string }
 }
 
+// Filming with the phone: the PC opens a session, the phone (routes/Film.tsx) sends the clip to it.
+export interface CaptureSession {
+  captureId: string
+  status: 'waiting' | 'connected' | 'recording' | 'received'
+  clipName: string | null
+  jobId: string | null // the identify job, once the clip is in
+}
+
+export interface NewCaptureSession extends CaptureSession {
+  phoneUrl: string // what the QR code holds
+  phoneServerUp: boolean // whether `npm run phone` is running
+}
+
+// Where the walker is in a preview picture: x1, y1, x2, y2 as fractions of its width and height.
+export type WalkerBox = [number, number, number, number]
+
 // A person in the Archive. videoPath, the vector fields and the thumbnail are their first clip's.
 export interface CaseFile {
   personId: string
@@ -93,6 +109,9 @@ const FRIENDLY: Record<string, string> = {
   name_taken: 'A case file with this name already exists.',
   last_clip: 'This is their only clip. Delete the case file instead.',
   job_not_found: 'This investigation was lost (the server may have restarted). Investigate the clip again.',
+  capture_expired: 'This filming session has ended. Scan a new QR code from the Crime Scene.',
+  already_sent: 'This session already has its clip. Scan a new QR code to film again.',
+  no_network: "This computer isn't on a Wi-Fi network, so the phone can't reach it.",
   server_error: 'Something went wrong on the server while investigating this clip.',
   network: "Can't reach the Swalker server. Is the backend running?",
 }
@@ -136,6 +155,26 @@ export const api = {
   startIdentify: (video: File) =>
     request<{ jobId: string; status: JobStage }>('/api/identify', { method: 'POST', body: videoForm(video) }),
   identifyStatus: (jobId: string) => request<JobStatus>(`/api/identify/${encodeURIComponent(jobId)}/status`),
+  openCapture: () => request<NewCaptureSession>('/api/capture', { method: 'POST' }),
+  captureStatus: (id: string) => request<CaptureSession>(`/api/capture/${encodeURIComponent(id)}`),
+  closeCapture: (id: string) => request<null>(`/api/capture/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  // The phone's calls: the only three vite.phone.config.ts passes on.
+  tellCapture: (id: string, status: 'connected' | 'recording') =>
+    request<{ status: CaptureSession['status'] }>(`/api/capture/${encodeURIComponent(id)}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+    }),
+  findWalker: (id: string, picture: Blob) => {
+    const form = new FormData()
+    form.append('frame', picture, 'frame.jpg')
+    return request<{ box: WalkerBox | null }>(`/api/capture/${encodeURIComponent(id)}/frame`, { method: 'POST', body: form })
+  },
+  sendClip: (id: string, video: File) =>
+    request<{ status: CaptureSession['status'] }>(`/api/capture/${encodeURIComponent(id)}/video`, {
+      method: 'POST',
+      body: videoForm(video),
+    }),
   saveQuery: (name: string, queryId: string) =>
     request<CaseFileDetail>('/api/gallery', {
       method: 'POST',

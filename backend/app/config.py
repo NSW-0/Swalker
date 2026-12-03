@@ -49,6 +49,11 @@ class Settings(BaseSettings):
     max_upload_mb: int = 100
     query_ttl_minutes: int = 30
 
+    # Filming with the phone (npm run phone in frontend/). The QR code points at this computer's Wi-Fi
+    # address and this port; set phone_url (https://...) when that address is detected wrongly.
+    phone_port: int = 5174
+    phone_url: str = ""
+
     cors_origins: list[str] = ["http://localhost:5173"]
 
     @field_validator("checkpoint_path", "yolo_weights", "storage_dir")

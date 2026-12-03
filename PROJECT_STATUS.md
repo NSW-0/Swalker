@@ -1,6 +1,6 @@
 # Swalker: project status
 
-Last updated 2026-11-10. What has been built, and what is still left. For how the model works and
+Last updated 2026-12-03. What has been built, and what is still left. For how the model works and
 the background behind each item, see `HANDOFF.md`; for the method and the measurements,
 `PROJECT_SUMMARY.md`; every measurement, `RESULTS.md`. For running the backend, see
 `backend/README.md`.
@@ -55,6 +55,10 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
 
   Errors the UI can show: no person, too few frames, wrong type, too large, model not loaded,
   name taken, expired query.
+- **Filming with a phone** (2026-12-03, `app/captures.py`, `app/api/capture.py`): the PC opens a session
+  and shows its address as a QR code. The phone sends small preview pictures and gets the walker's box back,
+  from a second YOLO with the same weights and tracking as the analysis. The clip it sends becomes an
+  ordinary identify job. Sessions end after 30 minutes or when the dialog is closed.
 - **Archive editing:** `PATCH /api/gallery/{id}` renames (the vectors and silhouettes stay),
   `DELETE /api/gallery/{id}` removes the person with all their clips. In the UI: "Add Case File"
   chooses New person / Existing person, a case file lists its clips (remove each, "Add clip"),
@@ -70,7 +74,7 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
   - `embed_video` (determinism check)
   - `calibrate_threshold` (genuine vs impostor distances)
   - `import_gallery_pkl` (import an old `gallery.pkl`)
-- **Quality:** ruff (lint + format) and 88 pytest tests. A new GitHub Actions job,
+- **Quality:** ruff (lint + format) and 99 pytest tests. A new GitHub Actions job,
   `.github/workflows/backend-ci.yml`, runs them on PRs.
 
 ### Frontend (`frontend/`): wired to the real API, mock data removed
@@ -78,6 +82,9 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
   `MockSilhouette.tsx`. The `?mock=` switch is gone.
 - **Crime Scene:** a real video picker that shows the file name and size and checks type and size
   before uploading.
+- **Film with Phone:** a QR dialog on the Crime Scene and the phone's camera page (`routes/Film.tsx`): green
+  rectangle (drawn on the screen, not in the video), 15 s at most, Retry or Send. Then the PC moves to the
+  Verdict by itself. The phone gets the page from its own HTTPS server on port 5174 (`npm run phone`).
 - **Verdict:**
   - The loader follows the real job: its four labels track the server's stages (each shown at
     least ~0.45 s so they're readable) and the ring follows the reported progress; at least 3.5 s.
@@ -111,10 +118,14 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
   for 2 of 3 bag and coat clips, but at distances (10.97-12.66) that overlap with different people
   (from 9.80). Normal against normal on phone video is not measured yet.
 
+- **Filming with a phone** (2026-12-03): tried by the team on one phone, and it worked. Measured only in headless Edge with a fake camera playing a
+  held-out CASIA-B clip (`075-bg-02-090`), real models. See `RESULTS.md` section 7.
+
 ## Left to do (in order)
 
+0. **Try filming on more phones**, both Android and iPhone: the team has tried one so far.
 1. **Record real walking clips** of the team and others: side view, whole body in frame, 3–5 s,
-   2–3 clips per person (HANDOFF §7.5). The Archive now holds the 124 CASIA-B people, built with
+   2–3 clips per person (HANDOFF §7.5). Film with Phone can be used for this. The Archive now holds the 124 CASIA-B people, built with
    `scripts/casia_videos.py`; the team's clips are not in it.
 2. **Check the match threshold on real video.** It is 8.0, measured on raw CASIA-B videos for
    this Archive (9.39% of strangers get a name over all angles; see `backend/README.md`). Then run

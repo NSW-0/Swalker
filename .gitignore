@@ -1,6 +1,7 @@
 # Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/dist-phone/
 
 # Backend (Python, once added)
 __pycache__/
