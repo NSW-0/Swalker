@@ -3,6 +3,18 @@
 What changed in Swalker, newest first, one line per change with the PR that brought it to `main`.
 Measurements are given with what they were measured on. Add an entry with every PR (see CLAUDE.md).
 
+## Not merged yet
+
+- **Film a walker with the phone** (#28): "Film with Phone" on the Crime Scene shows a QR code; the phone opens its
+  camera with a green rectangle around the person Swalker will follow, then Retry or Send, and the PC
+  goes on to the Verdict. Works over the local Wi-Fi through a separate HTTPS server (`npm run phone`, port
+  5174, also started by `start.bat`) that passes on only the phone's three calls. The recognition is
+  unchanged. Tested in headless Edge with a fake camera (one CASIA-B clip: right person at 6.0, 6.05 when
+  uploaded as a file), not yet on a real phone.
+- **Impossible frame rates are measured** (#28): a video that reports more than 240 fps, which browser recordings can
+  do, gets its real rate from the frames' timestamps. Other files are read as before.
+- **Vite 8.4.1, was 8.3.0** (#28): security fixes. New packages: `qrcode.react`, `@vitejs/plugin-basic-ssl`.
+
 ## 2026-11-10
 
 - **`RESULTS.md`** (#27): every measurement in one place, the CASIA-B tables generated from

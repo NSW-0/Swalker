@@ -66,8 +66,9 @@ MAX_REAL_FPS = 240.0  # phones' slow motion; anything above is not a frame rate
 def clip_timing(video_path: Path) -> tuple[int, float]:
     """(frames, frames per second) of a video, 0 where the file doesn't say.
 
-    Browser recordings (WebM from MediaRecorder) often report 1000 fps, which is their clock and not
-    their frame rate: resampling by it would keep 1 frame in 40. Their real rate is measured from the
+    A WebM file doesn't have to hold its frame rate, and a browser recording can then be reported at
+    its clock's 1000 fps: resampling by that would keep 1 frame in 40. Edge's recordings were read right
+    (2026-12-03), but phones record with many browsers. So an impossible rate is measured from the
     frames' timestamps instead. Every other file is taken at its word.
     """
     cap = cv2.VideoCapture(str(video_path))

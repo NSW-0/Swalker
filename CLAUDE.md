@@ -19,6 +19,8 @@ number). The user wants all changes tracked.
 
 Frontend (`frontend/`):
 - `npm install`, `npm run dev` (http://localhost:5173)
+- `npm run phone`: the phone's camera page (HTTPS, port 5174, open to the Wi-Fi). It must never pass on
+  more of the API than `/api/capture/{id}/(status|frame|video)`
 - `npm run lint` and `npm run build`: both must pass; CI runs them on PRs to `main`
 
 Backend (`backend/`, see `backend/README.md`), with the venv in `backend/.venv`:
@@ -52,5 +54,6 @@ Backend (`backend/`, see `backend/README.md`), with the venv in `backend/.venv`:
 - Scope page CSS under the page wrapper (`.page-verdict-content .x`), otherwise `.page p`
   overrides it.
 - Keep pages from scrolling as a whole: fixed header + fixed-height content with internal scroll.
-- Phone styles go only in the "Phones" block at the end of `frontend/src/index.css`, so PC can't change.
+- Phone styles go only in the "Phones" block near the end of `frontend/src/index.css`, so PC can't change.
+  The camera page (`.page-film-content`) has its own block after it.
 - Colours come from the CSS variables in `frontend/src/index.css`; MUI theme is in `main.tsx`.

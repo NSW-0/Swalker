@@ -5,6 +5,7 @@ import Demo from './routes/Demo'
 import Archive from './routes/Archive'
 import About from './routes/About'
 import Verdict from './routes/Verdict'
+import Film from './routes/Film'
 import NotFound from './routes/NotFound'
 
 export const router = createBrowserRouter([
@@ -20,4 +21,6 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
+  // The phone's camera page, opened by QR code: full screen, no navigation.
+  { path: '/film/:captureId', element: <Film /> },
 ])

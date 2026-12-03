@@ -1,6 +1,7 @@
 @echo off
-rem Starts the Swalker demo: backend (port 8000) and frontend (port 5173), each in its own
-rem window, then opens the site once the backend answers. Close those two windows to stop it.
+rem Starts the Swalker demo: backend (port 8000), frontend (port 5173) and the phone's camera page
+rem (port 5174), each in its own window, then opens the site once the backend answers. Close those
+rem three windows to stop it.
 rem Double-click it, or run "start.bat" from the repo folder in cmd.
 
 setlocal
@@ -25,8 +26,9 @@ if errorlevel 1 (
     echo npm was not found. Install Node.js, then run this again.
     goto :fail
 )
-if not exist "frontend\node_modules" (
-    echo Installing the frontend's packages, first run only...
+rem qrcode.react is the newest package: without it, node_modules is missing or older than that.
+if not exist "frontend\node_modules\qrcode.react" (
+    echo Installing the frontend's packages...
     pushd frontend
     call npm install
     if errorlevel 1 (
@@ -38,6 +40,8 @@ if not exist "frontend\node_modules" (
 
 start "Swalker backend" /d "%~dp0backend" cmd /k ".venv\Scripts\python -m uvicorn app.main:create_app --factory --port 8000"
 start "Swalker frontend" /d "%~dp0frontend" cmd /k "npm run dev"
+rem Windows may ask to let Node.js through the firewall: allow it, or phones can't reach this page.
+start "Swalker phone" /d "%~dp0frontend" cmd /k "npm run phone"
 
 rem Loading YOLO and GLTNet takes a while; wait up to about 2 minutes for the backend.
 echo Waiting for the backend to load the models...
