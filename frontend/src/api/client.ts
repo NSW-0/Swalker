@@ -150,6 +150,8 @@ function videoForm(video: File, extra: Record<string, string> = {}) {
 
 export const api = {
   health: () => request<Health>('/api/health'),
+  // Closes the website and its terminal windows. The header keeps other websites from doing it.
+  shutDown: () => request<{ status: string }>('/api/shutdown', { method: 'POST', headers: { 'X-Swalker': 'shutdown' } }),
   gallery: () => request<{ entries: CaseFile[]; compatible: boolean }>('/api/gallery'),
   caseFile: (personId: string) => request<CaseFileDetail>(`/api/gallery/${encodeURIComponent(personId)}`),
   startIdentify: (video: File) =>

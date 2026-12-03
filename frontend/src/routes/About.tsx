@@ -1,3 +1,4 @@
+import ShutdownButton from '../components/layout/ShutdownButton'
 import duckNerd from '../assets/duck_nerd.png'
 
 export default function About() {
@@ -7,6 +8,9 @@ export default function About() {
         <h1 className="about-heading">
           About <span className="hero-brand-accent">S</span>walker
         </h1>
+        <div className="about-shutdown">
+          <ShutdownButton />
+        </div>
       </div>
 
       <div className="about-bubbles-scroll">

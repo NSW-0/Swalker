@@ -19,7 +19,8 @@ gait-website/
 
 Double-click `start.bat`, or run it from cmd in this folder. It checks the setup, starts the backend,
 the frontend and the phone's camera page in their own windows, waits for the models to load and opens
-http://localhost:5173. Close the three windows to stop.
+http://localhost:5173. To stop, press **Shut Down** on the About
+page, or close the three windows.
 
 First-time setup:
 1. **Backend:** a Python environment and the model checkpoint, see [`backend/README.md`](backend/README.md).
@@ -35,8 +36,10 @@ green rectangle around the walker. After filming, choose **Retry** or **Send**; 
 to the Verdict.
 
 - **Same Wi-Fi:** the phone talks straight to this computer; nothing goes over the internet.
-- **Warning on the phone:** phones only allow the camera on HTTPS pages, and this one's certificate is
-  self-made. Choose Advanced (Android) or Show Details (iPhone) and continue.
+- **"Not safe" warning on the phone:** phones only allow the camera on HTTPS pages, and HTTPS needs a
+  certificate. This computer makes its own, and the phone can't check who made it, so it warns. The
+  connection is still encrypted. Choose Advanced (Android) or Show Details (iPhone) and continue. Only do
+  this for the address in your own QR code.
 - **Nothing loads on the phone:** allow Node.js through Windows Firewall. Windows asks the first time; on a
   Wi-Fi marked *Public* it has to be allowed for public networks too, or the Wi-Fi set to *Private*.
 - **Wi-Fi that keeps devices apart** (common at universities): connect this computer to the phone's

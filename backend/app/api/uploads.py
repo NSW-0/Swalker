@@ -3,7 +3,7 @@
 import os
 import tempfile
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 
 from fastapi import UploadFile
@@ -12,6 +12,7 @@ from app.errors import ApiError
 
 VIDEO_EXTENSIONS = (".mp4", ".mov", ".avi", ".mkv", ".webm")
 CHUNK = 1024 * 1024
+TMP_PREFIX = "swalker_"
 
 
 def save_upload(video: UploadFile, max_mb: int) -> Path:
@@ -27,7 +28,7 @@ def save_upload(video: UploadFile, max_mb: int) -> Path:
 
     limit = max_mb * 1024 * 1024
     # delete=False: on Windows OpenCV can't open a file another handle still holds.
-    fd, tmp_name = tempfile.mkstemp(suffix=suffix, prefix="swalker_")
+    fd, tmp_name = tempfile.mkstemp(suffix=suffix, prefix=TMP_PREFIX)
     tmp = Path(tmp_name)
     try:
         written = 0
@@ -43,6 +44,15 @@ def save_upload(video: UploadFile, max_mb: int) -> Path:
         tmp.unlink(missing_ok=True)
         raise
     return tmp
+
+
+def delete_leftovers() -> None:
+    """Uploads whose processing was cut off, e.g. by closing the backend's window. Only for shutting
+    down: it would also delete a clip that is still being processed."""
+    for path in Path(tempfile.gettempdir()).glob(f"{TMP_PREFIX}*"):
+        if path.suffix.lower() in VIDEO_EXTENSIONS:
+            with suppress(OSError):  # still open somewhere
+                path.unlink()
 
 
 @contextmanager

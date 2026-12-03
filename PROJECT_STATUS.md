@@ -74,7 +74,7 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
   - `embed_video` (determinism check)
   - `calibrate_threshold` (genuine vs impostor distances)
   - `import_gallery_pkl` (import an old `gallery.pkl`)
-- **Quality:** ruff (lint + format) and 99 pytest tests. A new GitHub Actions job,
+- **Quality:** ruff (lint + format) and 104 pytest tests. A new GitHub Actions job,
   `.github/workflows/backend-ci.yml`, runs them on PRs.
 
 ### Frontend (`frontend/`): wired to the real API, mock data removed
@@ -102,7 +102,9 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
 - **Archive:** loads from the server, with loading, empty and error states. Case file dialog shows
   silhouettes, the vector preview, L2 norm and date. **"Add Case File" works** (name + video upload).
   Case files can be **renamed** and **deleted** (delete asks to confirm inside the dialog).
-- **About page** shows the corrected accuracy: NM 99.27%, BG 93.26%, CL 72.36%.
+- **About page** shows the corrected accuracy: NM 99.27%, BG 93.26%, CL 72.36%. Its **Shut Down** button closes the
+  website and the windows `start.bat` opened (`app/shutdown.py`). It finds them by the commands they run, so
+  if those change in `start.bat`, change `WINDOW_COMMANDS` too.
 - `vite.config.ts` proxies `/api` to `localhost:8000`.
 
 ### Checked so far

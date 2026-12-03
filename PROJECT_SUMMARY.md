@@ -54,7 +54,7 @@ The rules that shaped every step:
 2. **The website must feed the model what it was trained on.** Most of the work in the pipeline
    went into making a phone clip look like CASIA-B to the model.
 3. **Small, reviewed changes.** Every change went through a branch and a pull request (25 so far),
-   with automatic checks (CI): lint and build for the frontend, lint and 99 tests for the backend.
+   with automatic checks (CI): lint and build for the frontend, lint and 104 tests for the backend.
    Each change has a dated line in `CHANGELOG.md`.
 4. **Keep test data apart.** People the model trained on (001-074) are never used for accuracy
    claims, and test clips are held out of the Archive they are tested against.
@@ -69,7 +69,7 @@ The rules that shaped every step:
 | 2026-10-29 | Framing of silhouettes chosen by measurement (#12, #16, #17); one-click launcher `start.bat` (#13-#15); match line 8.2, then 8.5 |
 | 2026-10-30 | First phone recordings of 10 people measured; several clips per person (#20); smaller fixes (#18, #19, #21); changelog (#22) |
 | 2026-11-05 | Raw CASIA-B videos imported into the Archive and measured (#23); match line set to 8 and `DATASET.md` (#24); phone layout (#25) |
-| 2026-12-03 | Film a walker with the phone through a QR code (#28) |
+| 2026-12-03 | Film a walker with the phone through a QR code (#28); Shut Down button (#29) |
 
 ## 4. The pipeline, step by step, and why
 
@@ -156,7 +156,7 @@ React 19, TypeScript, Vite and MUI in `frontend/`.
   - On PC, pages don't scroll as a whole; each page scrolls inside a fixed area.
   - On phones, the navigation moves to a bar along the bottom (#25).
   - The PC layout was checked unchanged: 70 captures at 7 window sizes, compared before and after.
-- **Launcher:** `start.bat` starts both servers and opens the site.
+- **Launcher:** `start.bat` starts the servers and opens the site. Shut Down on the About page closes them again.
 
 ## 7. How the CASIA-B dataset was used
 
