@@ -23,7 +23,7 @@ http://localhost:5173. To stop, press **Shut Down** on the About
 page, or close the three windows.
 
 First-time setup:
-1. **Backend:** a Python environment and the model checkpoint, see [`backend/README.md`](backend/README.md).
+1. **Backend:** a Python 3.13 environment (not 3.15) and the model checkpoint, see [`backend/README.md`](backend/README.md).
 2. **Frontend:** `npm install` in `frontend/`. `start.bat` does this on its first run.
 
 The Archive is not in the repo. It currently holds the 124 people of the CASIA-B dataset, built with
@@ -68,6 +68,7 @@ Details and every table: [`RESULTS.md`](RESULTS.md).
 | [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md) | How the website was built: method, pipeline, dataset use, measurements, limits |
 | [`RESULTS.md`](RESULTS.md) | Every measurement, with what it was measured on |
 | [`DATASET.md`](DATASET.md) | CASIA-B: what it holds, how it was split, results on it |
+| [`REBUILD_ARCHIVE.md`](REBUILD_ARCHIVE.md) | How to build the Archive again from the CASIA-B videos, step by step |
 | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | What is built, what is left, notes for whoever continues |
 | [`CHANGELOG.md`](CHANGELOG.md) | Every change, with its date and pull request |
 | [`HANDOFF.md`](HANDOFF.md) | The model, the original scripts' problems and the plan the backend followed (2026-10-19) |

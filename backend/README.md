@@ -9,12 +9,17 @@ each step is done that way: `../PROJECT_SUMMARY.md` §4.
 
 ```
 cd backend
-python -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\activate
 pip install torch --index-url https://download.pytorch.org/whl/cu126
 pip install -r requirements-dev.txt
 copy .env.example .env
 ```
+
+**Use Python 3.13**, the version CI uses. With Python 3.15 (and torch 2.14.1+cu126, Windows, 2026-12-19) the
+backend starts and the tests pass, but the first uploaded clip kills it: PyTorch crashes when used outside the
+main thread. If `py` doesn't find 3.13, use
+`%LOCALAPPDATA%\Programs\Python\Python313\python.exe -m venv .venv`.
 
 Use `--index-url https://download.pytorch.org/whl/cpu` instead if there's no NVIDIA GPU.
 

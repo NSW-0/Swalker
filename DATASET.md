@@ -23,23 +23,29 @@ Archive holds now. The people are not known to us; the first names in the Archiv
 - **Training (on Kaggle, not in this repo):** silhouette images of people 001-074. People 075-124
   are the test set (the LT protocol), so **only 075-124 count for accuracy claims**.
 - **Framing checks (`backend/scripts/casia_eval.py`, on Kaggle):** the same silhouette images.
-- **The website's Archive (`backend/scripts/casia_videos.py`, on this laptop):** the raw videos, run
-  through the same YOLO pipeline as an uploaded clip.
+- **The website's Archive (`backend/scripts/casia_videos.py`, on our own laptops):** the raw videos, run
+  through the same YOLO pipeline as an uploaded clip. First built 2026-11-05, rebuilt on a second laptop on
+  2026-12-19 with the same clips and the same results.
 
 | Goes to | What | Videos |
 |---|---|---|
 | Archive | `nm` 01-06, `bg-01`, `cl-01`: 88 clips per person | 10,909 |
-| `datasets\tests\<name>\` | `bg-02`, `cl-02`: 22 clips per person, for testing | 2,728 |
+| `Dataset\tests\<name>\`, same names as the Archive | `bg-02`, `cl-02`: 22 clips per person, for testing | 2,728 |
 | Could not be read | `109-nm-01` at 126, 144 and 162 degrees (Mohsen has 85 clips) | 3 |
 
 The Archive keeps vectors and small silhouettes, not videos. The videos, the Archive and the vector
-cache are not in this repo. `datasets\dataset_report.md` lists every person, and the commands to
-rebuild everything are at the top of `casia_videos.py`.
+cache are not in this repo. `Dataset\dataset_report.md`, next to the videos, lists every person. `Dataset` is
+the folder holding the videos; where it is on each laptop is in `PROJECT_STATUS.md`. To build the Archive
+again, with the folder layout it needs: [`REBUILD_ARCHIVE.md`](REBUILD_ARCHIVE.md).
+
+Several clips under one name do not train the model. They give it more walks of that person to compare
+with, and the closest one counts.
 
 ## Results on it
 
-Measured 2026-11-05 at the match line of 8, on new people (075-124), with the Archive as built. A
-stranger is a test clip with its own person taken out of the comparison.
+Measured 2026-11-05, and again 2026-12-19 with the same results, at the match line of 8, on new people
+(075-124), with the Archive as built. A stranger is a test clip with its own person taken out of the
+comparison.
 
 | Test clips | Closest is right (Rank-1) | Right person accepted | Stranger gets a name |
 |---|---|---|---|

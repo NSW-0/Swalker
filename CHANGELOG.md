@@ -3,6 +3,22 @@
 What changed in Swalker, newest first, one line per change with the PR that brought it to `main`.
 Measurements are given with what they were measured on. Add an entry with every PR (see CLAUDE.md).
 
+## Not merged yet
+
+- **Archive rebuilt on a second computer** (2026-12-19): 124 people, 10,909 clips from the raw CASIA-B videos, with
+  the same accuracy as the first build (`RESULTS.md` section 4). Not in the repo.
+- **Python 3.13 in the setup steps** (2026-12-19): on Python 3.15 PyTorch crashed in background threads, so the
+  backend died on the first upload. `backend/README.md` now names the version CI uses.
+- **Docs brought up to date** (2026-12-19): the rebuild, the new folder names and Python 3.13 in `DATASET.md`,
+  `REBUILD_ARCHIVE.md`, `README.md`, `PROJECT_SUMMARY.md`, `frontend/README.md` and the help text of `casia_videos.py`.
+- **Detective duck app icon** (2026-12-17): the `Swalker` shortcut that `start.bat` makes now shows the
+  detective duck with its background removed (`frontend/src/assets/swalker_detective.ico`, 16–256 px;
+  the cut-out is also in `duck_detective.png`). `start.bat` now rewrites the shortcut on every run, so
+  an older shortcut picks up the new icon. The old `swalker.ico` is kept.
+- **`REBUILD_ARCHIVE.md`** (2026-12-17): how to rebuild the Archive from the raw CASIA-B videos on a new
+  computer: the folder layout `casia_videos.py` needs, the steps in order and how to check each one.
+  Linked from `DATASET.md`.
+
 ## 2026-12-03
 
 - **Shut Down button on the About page** (#29): closes the website and the three terminal windows `start.bat`

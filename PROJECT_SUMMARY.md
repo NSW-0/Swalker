@@ -170,7 +170,7 @@ It was used in three ways:
 |---|---|---|
 | Training the model | Silhouettes of people 001-074 | Kaggle, outside this repo |
 | Choosing the framing (section 4) | Silhouettes of people 075-124 | Kaggle, `casia_eval.py` |
-| Filling and testing the Archive | Raw videos of all 124 people, through the website's own pipeline | This laptop, `casia_videos.py` |
+| Filling and testing the Archive | Raw videos of all 124 people, through the website's own pipeline | Our own laptops, `casia_videos.py` |
 
 ### The Archive built from CASIA-B (2026-11-05)
 
@@ -178,7 +178,7 @@ It was used in three ways:
   normal walks plus the first bag walk and the first coat walk (`bg-01`, `cl-01`). That is 88 clips
   per person, 10,909 in all. 3 videos could not be read, all of person 109.
 - **Held out for testing:** the second bag walk and the second coat walk (`bg-02`, `cl-02`), 2,728
-  videos in `datasets\tests\<name>\`. They are not in the Archive.
+  videos in `Dataset\tests\<name>\`. They are not in the Archive.
 - **Normal walking test:** the 6th normal walk (`nm-06`) is left out of the comparison for its own test.
 - **Strangers:** to measure how often a stranger gets a name, each test clip is compared with
   everyone except its own person.

@@ -1,6 +1,6 @@
 # Swalker: project status
 
-Last updated 2026-12-03. What has been built, and what is still left. For how the model works and
+Last updated 2026-12-19. What has been built, and what is still left. For how the model works and
 the background behind each item, see `HANDOFF.md`; for the method and the measurements,
 `PROJECT_SUMMARY.md`; every measurement, `RESULTS.md`. For running the backend, see
 `backend/README.md`.
@@ -162,7 +162,13 @@ gets a line in `CHANGELOG.md`, and new measurements go in `RESULTS.md`.
 - The backend checks run from `backend/` with `.venv\Scripts\python -m pytest` and
   `.venv\Scripts\python -m ruff check .`. The system Python has no ruff.
 
-**Where things are on the laptop** (none of it is in the repo)
+**Second computer (2026-12-19)**, project in `Downloads\Swalker`. It has no `gh`: open PRs on the website
+- Raw videos: `Downloads\Dataset\DatasetB-{1,2}\video\`; held-out test videos in `Dataset\tests\<name>\`.
+- The Archive was rebuilt there (`REBUILD_ARCHIVE.md`), with the same accuracy as before (`RESULTS.md` section 4).
+- `backend\.venv` uses Python 3.13. The default Python there is 3.15, and PyTorch crashes on it in background
+  threads: the tests pass, but the first upload kills the backend.
+
+**Where things are on the first laptop** (none of it is in the repo)
 - Raw CASIA-B videos: `C:\Users\nabee\Desktop\datasets\DatasetB-{1,2}\DatasetB-{1,2}\video\`. B-1 has
   001-062, B-2 has 063-124.
 - Held-out test videos: `datasets\tests\<name>\`. The report is `datasets\dataset_report.md` and `.csv`.

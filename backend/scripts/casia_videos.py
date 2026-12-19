@@ -4,10 +4,10 @@ Every walk (nm-01..06, bg-01..02, cl-01..02, 11 camera angles, 110 per person) g
 same pipeline as an upload: YOLO masks, not CASIA-B's ready-made silhouettes. The bkgrd videos
 have nobody in them and are skipped. Three steps, run from backend/:
 
-    python -m scripts.casia_videos embed --root C:\\Users\\nabee\\Desktop\\datasets
+    python -m scripts.casia_videos embed --root C:\\path\\to\\Dataset
     python -m scripts.casia_videos evaluate
-    python -m scripts.casia_videos build --root C:\\Users\\nabee\\Desktop\\datasets
-    python -m scripts.casia_videos report --root C:\\Users\\nabee\\Desktop\\datasets
+    python -m scripts.casia_videos build --root C:\\path\\to\\Dataset
+    python -m scripts.casia_videos report --root C:\\path\\to\\Dataset
 
 embed     computes every clip's vector and display silhouettes into --cache, one file per person:
           ~1.25 s a clip on a GPU, ~4.7 hours for everyone. Run it again and it carries on where
