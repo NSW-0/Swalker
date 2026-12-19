@@ -64,7 +64,7 @@ src/
   components/layout/         Navbar, ShutdownButton (Footer.tsx is not used at the moment)
   components/verdict/        loading screen, distance scale, silhouette player and thumbnails
   i18n/                      i18next, set up but barely used
-  assets/                    backgrounds, ducks, sprite, swalker.ico
+  assets/                    backgrounds, ducks, sprite, swalker_detective.ico (the shortcut's icon)
   index.css                  all styles; colours are CSS variables at the top
 ```
 

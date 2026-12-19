@@ -177,6 +177,14 @@ earlier line of 7.2 came from.
   are not the model's benchmark numbers. The normal-only rows are the closer comparison: coat 62.18
   here against 72.36 on the benchmark. That gap is the website's framing plus YOLO's masks.
 
+### Rebuilt on a second computer (2026-12-19)
+
+The Archive was rebuilt from the raw videos on another laptop (RTX 3050): 124 people, 10,909 clips, and the same
+3 unreadable videos of person 109. `casia_videos evaluate` gave the same numbers for new people over all angles:
+Rank-1 99.82 / 96.55 / 96.91, accepted 96.00 / 80.00 / 86.00, strangers named 16.55 / 7.45 / 4.18 (550 clips each).
+Through the running backend, 8 held-out bag and coat clips of people 075, 076, 090, 109 and 124 all named the right
+person, at 5.06-6.74; the next person was 8.08 or more away.
+
 ## 5. Through the real website backend (2026-11-05)
 
 - **Held-out CASIA-B clips:** 5 side-view clips from `datasets\tests` (bag and coat, people 075, 076
