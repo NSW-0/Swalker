@@ -5,7 +5,9 @@ Measurements are given with what they were measured on. Add an entry with every 
 
 ## Not merged yet
 
-- **Search the Archive by name when adding a clip** (2026-12-22): "Existing person" in the Archive's Add Case File
+## 2026-12-22
+
+- **Search the Archive by name when adding a clip** (#31): "Existing person" in the Archive's Add Case File
   and in the Verdict's "Open a case file" is now a search box instead of a long list. Typing filters the names
   (case ignored), names starting with the typed text first. Shared in `components/PersonPicker.tsx`. Tried in
   headless Edge on the 125-person Archive at 1440×900 and 390×844; the Verdict dialog only by build and lint.
