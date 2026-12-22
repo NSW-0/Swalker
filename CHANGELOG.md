@@ -5,17 +5,24 @@ Measurements are given with what they were measured on. Add an entry with every 
 
 ## Not merged yet
 
-- **Archive rebuilt on a second computer** (2026-12-19): 124 people, 10,909 clips from the raw CASIA-B videos, with
+- **Search the Archive by name when adding a clip** (2026-12-22): "Existing person" in the Archive's Add Case File
+  and in the Verdict's "Open a case file" is now a search box instead of a long list. Typing filters the names
+  (case ignored), names starting with the typed text first. Shared in `components/PersonPicker.tsx`. Tried in
+  headless Edge on the 125-person Archive at 1440×900 and 390×844; the Verdict dialog only by build and lint.
+
+## 2026-12-19
+
+- **Archive rebuilt on a second computer** (#30): 124 people, 10,909 clips from the raw CASIA-B videos, with
   the same accuracy as the first build (`RESULTS.md` section 4). Not in the repo.
-- **Python 3.13 in the setup steps** (2026-12-19): on Python 3.15 PyTorch crashed in background threads, so the
+- **Python 3.13 in the setup steps** (#30): on Python 3.15 PyTorch crashed in background threads, so the
   backend died on the first upload. `backend/README.md` now names the version CI uses.
-- **Docs brought up to date** (2026-12-19): the rebuild, the new folder names and Python 3.13 in `DATASET.md`,
+- **Docs brought up to date** (#30): the rebuild, the new folder names and Python 3.13 in `DATASET.md`,
   `REBUILD_ARCHIVE.md`, `README.md`, `PROJECT_SUMMARY.md`, `frontend/README.md` and the help text of `casia_videos.py`.
-- **Detective duck app icon** (2026-12-17): the `Swalker` shortcut that `start.bat` makes now shows the
+- **Detective duck app icon** (#30): the `Swalker` shortcut that `start.bat` makes now shows the
   detective duck with its background removed (`frontend/src/assets/swalker_detective.ico`, 16–256 px;
   the cut-out is also in `duck_detective.png`). `start.bat` now rewrites the shortcut on every run, so
   an older shortcut picks up the new icon. The old `swalker.ico` is kept.
-- **`REBUILD_ARCHIVE.md`** (2026-12-17): how to rebuild the Archive from the raw CASIA-B videos on a new
+- **`REBUILD_ARCHIVE.md`** (#30): how to rebuild the Archive from the raw CASIA-B videos on a new
   computer: the folder layout `casia_videos.py` needs, the steps in order and how to check each one.
   Linked from `DATASET.md`.
 

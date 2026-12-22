@@ -5,7 +5,6 @@ import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
-import MenuItem from '@mui/material/MenuItem'
 import TextField from '@mui/material/TextField'
 import ToggleButton from '@mui/material/ToggleButton'
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
@@ -13,6 +12,7 @@ import Tooltip from '@mui/material/Tooltip'
 import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined'
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined'
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined'
+import PersonPicker from '../components/PersonPicker'
 import InvestigationLoader from '../components/verdict/InvestigationLoader'
 import DistanceScale from '../components/verdict/DistanceScale'
 import WalkPlayer, { EmptyCaseFile } from '../components/verdict/WalkPlayer'
@@ -437,25 +437,16 @@ export default function Verdict() {
                 sx={{ mt: 1 }}
               />
             ) : (
-              <TextField
-                select
-                fullWidth
-                label="Person"
-                value={people.includes(existing) ? existing : ''}
-                onChange={(e) => {
-                  setExisting(e.target.value)
+              <PersonPicker
+                people={people}
+                value={existing}
+                onChange={(id) => {
+                  setExisting(id)
                   setSaveError(null)
                 }}
                 error={saveError !== null}
                 helperText={saveError ?? ' '}
-                sx={{ mt: 1 }}
-              >
-                {people.map((id) => (
-                  <MenuItem key={id} value={id}>
-                    {id}
-                  </MenuItem>
-                ))}
-              </TextField>
+              />
             )}
           </DialogContent>
           <DialogActions sx={{ px: 3, pb: 2.5 }}>
