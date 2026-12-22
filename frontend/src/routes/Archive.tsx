@@ -7,7 +7,6 @@ import DialogActions from '@mui/material/DialogActions'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import IconButton from '@mui/material/IconButton'
-import MenuItem from '@mui/material/MenuItem'
 import TextField from '@mui/material/TextField'
 import ToggleButton from '@mui/material/ToggleButton'
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
@@ -19,6 +18,7 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
 import { api, ApiError, checkVideo, formatSize } from '../api/client'
 import type { CaseFile, CaseFileDetail, ClipInfo } from '../api/client'
 import { useUploadLimits } from '../api/useUploadLimits'
+import PersonPicker from '../components/PersonPicker'
 import { SilhouetteStrip, SilhouetteThumb } from '../components/verdict/Silhouettes'
 import duckSmoking from '../assets/duck_smoking.png'
 
@@ -143,23 +143,16 @@ function AddCaseFileDialog({
               sx={{ mt: 1, mb: 2 }}
             />
           ) : forPerson ? null : (
-            <TextField
-              select
-              fullWidth
-              label="Person"
+            <PersonPicker
+              autoFocus
+              people={people}
               value={person}
-              onChange={(e) => {
-                setPerson(e.target.value)
+              onChange={(id) => {
+                setPerson(id)
                 setError(null)
               }}
-              sx={{ mt: 1, mb: 2 }}
-            >
-              {people.map((id) => (
-                <MenuItem key={id} value={id}>
-                  {id}
-                </MenuItem>
-              ))}
-            </TextField>
+              helperText=" "
+            />
           )}
           <input
             ref={inputRef}

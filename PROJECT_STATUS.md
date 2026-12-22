@@ -1,6 +1,6 @@
 # Swalker: project status
 
-Last updated 2026-12-19. What has been built, and what is still left. For how the model works and
+Last updated 2026-12-22. What has been built, and what is still left. For how the model works and
 the background behind each item, see `HANDOFF.md`; for the method and the measurements,
 `PROJECT_SUMMARY.md`; every measurement, `RESULTS.md`. For running the backend, see
 `backend/README.md`.
@@ -62,7 +62,8 @@ the background behind each item, see `HANDOFF.md`; for the method and the measur
 - **Archive editing:** `PATCH /api/gallery/{id}` renames (the vectors and silhouettes stay),
   `DELETE /api/gallery/{id}` removes the person with all their clips. In the UI: "Add Case File"
   chooses New person / Existing person, a case file lists its clips (remove each, "Add clip"),
-  and the Verdict page can save a walk as another clip of someone on file.
+  and the Verdict page can save a walk as another clip of someone on file. Both pick the person with a
+  search box (`components/PersonPicker.tsx`): type part of a name, names starting with it come first.
 - **Scripts:**
   - `casia_eval`, for Kaggle: first checks that `train` mode reproduces the known baseline
     (NM 99.27 / BG 93.26 / CL 72.36) and marks the threshold untrusted if not; then Rank-1 for each
@@ -201,6 +202,8 @@ gets a line in `CHANGELOG.md`, and new measurements go in `RESULTS.md`.
 - **The `casia_eval` cache** is ignored when `CACHE_VERSION` or the list of modes changes. Bump
   `CACHE_VERSION` whenever an existing mode's output changes. A new mode goes in `MODES` and in
   `DEFAULT_MODES` together with `train`, which the baseline check needs.
+- **Vite can miss the second of two edits saved at the same moment** and keep serving the first. If a change
+  doesn't show up in the browser, touch the file.
 - **Comparing the PC layout before and after a CSS change:** drive headless Edge over its DevTools port
   (Node 24 has WebSocket, nothing to install) and save every element's box and styles per page and
   window size. Ignore `.verdict-tag`: the case number is random, so its width changes.
